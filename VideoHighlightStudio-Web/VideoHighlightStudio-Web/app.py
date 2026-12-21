@@ -115,7 +115,6 @@ if "events" in st.session_state:
     st.subheader("Результаты")
     st.metric("Найдено событий", len(events))
 
-    if events:
         if hasattr(events, "to_dict"):
     st.write(events.to_dict(orient="records"))
 else:
