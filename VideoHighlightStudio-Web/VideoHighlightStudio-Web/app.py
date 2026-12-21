@@ -116,7 +116,10 @@ if "events" in st.session_state:
     st.metric("Найдено событий", len(events))
 
     if events:
-        st.dataframe(events, use_container_width=True, hide_index=True)
+        if hasattr(events, "to_dict"):
+    st.write(events.to_dict(orient="records"))
+else:
+    st.write(events)
     else:
         st.warning("События не найдены. Попробуй снизить чувствительность или выбрать другие триггеры.")
 
